@@ -11,7 +11,70 @@ Materiales
 
 - Arduino Uno
 - Raspberry Pi
-- Adaptador USB-UART
-- Cables Jumper Macho-Hembra
+- Cable de alimatacion de la Raspberry
+- Cable de alimatacion dal Arduino
 
 Conexion
+
+La conexión es muy sencilla:
+
+- Sen alimenta la Raspberry con su adaptador de corriente
+- Se conecta el Arduino a un puerto USB de la Raspberry Pi usando un cable de alimentacion estandar
+
+Codigo de la Raspberry
+
+Este codido se ejecuta en Python desde la Raspberry para recibir los mensajes enviados por el Arduino a través del USB
+
+Importación de la librería
+
+`import serial`
+
+Esta proporciona las herramientas necesarias para la comunicación serial en Python
+
+Configuración del puerto serie
+
+`ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)`
+
+Se configura el puerto serial _/dev/ttyACM0_ a 9600 baudios, al definir _timeout=1_ el programa espera 1 segundo por dato
+
+
+
+ser.reset_input_buffer()
+
+mensajes = []
+
+while True:
+    if ser.in_waiting > 0:
+        line = ser.readline().decode('utf-8').strip()
+        print(line)
+        mensajes.append(line)
+        if "Fin de transmisión" in line:
+            print("Todos los mensajes recibidos.")
+            break
+
+Codigo del Arduino
+
+
+
+void setup() {
+  Serial.begin(9600);  
+}
+
+void loop() {
+  String mensajes[] = {
+    "Mensaje 1: Hola Raspberry",
+    "Mensaje 2: Soy ANTONIO",
+    "Mensaje 3: Soy Omar",
+    "Mensaje 4: Soy Josue",
+    "Mensaje 5: esto es robotsito",
+    "Mensaje 6: UART funcional",
+    "Mensaje 7: Fin de transmisión"
+  };
+
+  for (int i = 0; i < 7; i++) {
+    Serial.println(mensajes[i]);
+    delay(2000);  // Espera entre mensajes
+  }
+
+  while (1); // para que no se repita
+}
