@@ -1,56 +1,52 @@
-UART
+**UART**
 
-El UART (Universal Asynchronous Receiver-Transmitter) es un protocolo de comunicación serial asíncrona que permite el intercambio de datos bit a bit entre dos dispositivos. La comunicación se logra mediante un bit de inicio que alerta al receptor, seguido por los bits de datos y uno o dos bits de parada que marcan el final de la transmisión del byte, de igual forma, se puede incluir un bit de paridad para detectar cualquier error.
+El **UART **(Universal Asynchronous Receiver-Transmitter) es un protocolo de comunicación serial asíncrona que permite el intercambio de datos bit a bit entre dos dispositivos. La comunicación se logra mediante un bit de inicio que alerta al receptor, seguido por los bits de datos y uno o dos bits de parada que marcan el final de la transmisión del byte, de igual forma, se puede incluir un bit de paridad para detectar cualquier error.
 La comunicación se realiza a través de solo dos líneas: TX (transmisión) y RX (recepción), más una conexión a tierra (GND) común.
 
 Un aspecto a consideración, es la compatibilidad de voltajes. Muchos Arduino usan lógica de 5V, mientras que la Raspberry Pi usa 3.3V. Si conectamos directamente los componentes con voltajes diferentes, puede causar daño a los dispositivos con menor voltaje.
 
 Para evitar esto, utilizamos adaptadores USB-UART (o conversores de nivel lógico). Los cuales facilitan la conexión serial a un puerto USB, y a su vez, adaptan de forma segura las señales de voltaje entre los diferentes niveles, permitiendo una comunicación segura y sin riesgos entre dispositivos como el Arduino y la Raspberry Pi.
 
-Materiales
+**Materiales**
 
 - Arduino Uno
 - Raspberry Pi
 - Cable de alimatacion de la Raspberry
 - Cable de alimatacion dal Arduino
 
-Conexion
+**Conexion**
 
 La conexión es muy sencilla:
 
 - Sen alimenta la Raspberry con su adaptador de corriente
 - Se conecta el Arduino a un puerto USB de la Raspberry Pi usando un cable de alimentacion estandar
 
-Codigo de la Raspberry
+**Codigo de la Raspberry**
 
 Este codido se ejecuta en Python desde la Raspberry para recibir los mensajes enviados por el Arduino a través del USB
 
-Importación de la librería
-
+Proporcionamos las herramientas necesarias para la comunicación serial en Python
 `import serial`
 
-Esta proporciona las herramientas necesarias para la comunicación serial en Python
-
-Configuración del puerto serie
-
+Se configura el puerto serial _/dev/ttyACM0_ a 9600 baudios, al definir _timeout=1_ el programa espera 1 segundo por dato
 `ser = serial.Serial('/dev/ttyACM0', 9600, timeout=1)`
 
-Se configura el puerto serial _/dev/ttyACM0_ a 9600 baudios, al definir _timeout=1_ el programa espera 1 segundo por dato
+Limpia el buffer de entrada del puerto, asegurando que no haya datos viejos interfiriendo
+`ser.reset_input_buffer()`
+
+Crea una lista vacía llamada mensajes para guardar todos los mensajes que reciba.
+`mensajes = []`
 
 
 
-ser.reset_input_buffer()
-
-mensajes = []
-
-while True:
-    if ser.in_waiting > 0:
-        line = ser.readline().decode('utf-8').strip()
-        print(line)
-        mensajes.append(line)
-        if "Fin de transmisión" in line:
+`while True:
+         if ser.in_waiting > 0:
+         line = ser.readline().decode('utf-8').strip()
+         print(line)
+         mensajes.append(line)
+         if "Fin de transmisión" in line:
             print("Todos los mensajes recibidos.")
-            break
+            break`
 
 Codigo del Arduino
 
