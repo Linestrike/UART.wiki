@@ -43,7 +43,7 @@ Creamos una lista vacía llamada mensajes para guardar todos los mensajes que re
 
 Esperamos los datos
 
-while True:
+`while True:`
 
 Leemos, conviertimos a texto legible y lo muestramos en pantalla
 
