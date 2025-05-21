@@ -21,6 +21,39 @@ La conexión es muy sencilla:
 - Sen alimenta la Raspberry con su adaptador de corriente
 - Se conecta el Arduino a un puerto USB de la Raspberry Pi usando un cable de alimentacion estandar
 
+**Metodología**
+
+La implementación de la comunicación serial UART entre el Arduino y la Raspberry Pi se llevó a cabo siguiendo una serie de pasos sistemáticos, asegurando la correcta configuración y verificación de cada componente involucrado.
+
+1. Preparación de Hardware
+- Alimentación de la Raspberry Pi: Se conectó la Raspberry Pi a su fuente de alimentación dedicada para asegurar su correcto funcionamiento.
+- Conexión Arduino-Raspberry Pi: El Arduino se conectó directamente a un puerto USB de la Raspberry Pi utilizando un cable USB estándar (Tipo A a Tipo B). Esta conexión proporcionó tanto alimentación al Arduino como la interfaz serial virtual necesaria para la comunicación.
+
+2. Desarrollo del Código del Emisor (Arduino)
+- Inicialización Serial: En la función _setup()_, se configuró el puerto serial del Arduino a un baud rate de 9600 bps utilizando _Serial.begin(9600)_.
+- Definición de Mensajes: Se creó un arreglo de tipo _String (mensajes[])_ para almacenar los siete mensajes predefinidos a transmitir, incluyendo el mensaje "Fin de transmisión" como señal de finalización.
+- Bucle de Transmisión: Dentro de la función _loop()_, se implementó un bucle _for_ para iterar a través del arreglo _mensajes_.
+- Envío de Mensajes: En cada iteración del bucle, Serial.println() se utilizó para enviar cada mensaje individualmente a través del puerto serial, añadiendo un salto de línea al final de cada uno.
+- Pausa entre Mensajes: Se insertó un _delay(2000)_ (2 segundos) después de cada envío para dar tiempo suficiente a la Raspberry Pi para procesar cada mensaje.
+- Finalización de la Transmisión: Después de enviar todos los mensajes, se añadió un while(1); para detener la ejecución del _loop()_ y evitar la retransmisión continua de los mensajes.
+- Carga del Código: El código fue compilado y cargado al Arduino utilizando el IDE de Arduino.
+
+3. Desarrollo del Código del Receptor (Raspberry Pi)
+- Identificación del Puerto Serial: Se verificó el nombre del puerto serial virtual asignado al Arduino en la Raspberry Pi (típicamente /dev/ttyACM0 o /dev/ttyUSB0) utilizando comandos como ls /dev/tty*.
+- Instalación de pyserial: Se aseguró que la librería pyserial estuviera instalada en la Raspberry Pi (pip install pyserial).
+- Configuración del Puerto Serial: En el script de Python, se configuró la comunicación serial utilizando serial.Serial(), especificando el puerto identificado, el baud rate de 9600 bps y un timeout de 1 segundo.
+- Limpieza del Buffer: Se utilizó ser.reset_input_buffer() para limpiar cualquier dato residual en el buffer de entrada antes de iniciar la recepción.
+- Bucle de Recepción: Se implementó un bucle while True para escuchar continuamente el puerto serial.
+- Lectura y Decodificación: Dentro del bucle, se utilizó ser.readline().decode('utf-8').strip() para leer las líneas de datos entrantes, decodificarlas de bytes a texto y eliminar caracteres de espacio/salto de línea.
+- Impresión y Almacenamiento: Cada mensaje recibido se imprimió en la consola de la Raspberry Pi y se almacenó en una lista (mensajes).
+- Detección de Fin de Transmisión: Se incluyó una condición para detectar el mensaje "Fin de transmisión", lo que indicaba el final de la serie de mensajes y provocaba la salida del bucle de recepción.
+- Ejecución del Script: El script de Python se ejecutó en la Raspberry Pi desde la terminal.
+
+4. Verificación y Recopilación de Resultados
+- Observación de la Salida: Se monitoreó la consola de la Raspberry Pi para observar la impresión de los siete mensajes enviados por el Arduino.
+- Confirmación de Recepción: Se verificó que todos los mensajes se recibieran en el orden correcto y que el script finalizara adecuadamente al detectar el mensaje de "Fin de transmisión".
+- Captura de Evidencia: Se tomaron capturas de pantalla de la salida de la terminal de la Raspberry Pi como evidencia de la correcta funcionalidad del sistema.
+
 **Codigo de la Raspberry**
 
 Este codido se ejecuta en Python desde la Raspberry para recibir los mensajes enviados por el Arduino a través del USB
@@ -113,7 +146,10 @@ Una vez que el bucle _for _ha terminado de enviar todos los mensajes, entra en e
 
   `}`
 
-Mensajes mostrados en consola
+**Conclusión**
 
-![](https://drive.google.com/file/d/1KWrigjA0DvUknbVhjhlN5qfiFtMaj9cJ/view?usp=sharing)
+La práctica de comunicación UART entre el Arduino y la Raspberry Pi demostró exitosamente la capacidad de establecer un enlace serial robusto y funcional entre ambos microcontroladores. Se verificó que el Arduino, configurado como emisor, transmitió correctamente los siete mensajes predefinidos, incluyendo la señal de "Fin de transmisión".
 
+Por su parte, la Raspberry Pi, actuando como receptor, fue capaz de capturar, decodificar e imprimir en su terminal cada uno de los mensajes enviados, confirmando la integridad de los datos y la correcta sincronización de la comunicación a 9600 baudios. La utilización del puerto USB de la Raspberry Pi para la conexión con el Arduino simplificó enormemente el proceso, eliminando la necesidad de adaptadores de nivel de voltaje externos y aprovechando la funcionalidad de puerto serie virtual que ofrece esta configuración.
+
+En resumen, esta actividad no solo validó los principios teóricos de la comunicación UART, sino que también proporcionó una metodología práctica y eficiente para la interconexión de dispositivos con diferentes arquitecturas, abriendo la puerta a futuras aplicaciones y proyectos que requieran intercambio de datos serial entre plataformas como Arduino y Raspberry Pi.
