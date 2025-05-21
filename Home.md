@@ -112,3 +112,8 @@ Una vez que el bucle _for _ha terminado de enviar todos los mensajes, entra en e
   `while (1); // para que no se repita`
 
   `}`
+
+Mensajes mostrados en consola
+
+![](https://drive.google.com/file/d/1KWrigjA0DvUknbVhjhlN5qfiFtMaj9cJ/view?usp=sharing)
+
