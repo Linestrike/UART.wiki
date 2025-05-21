@@ -79,15 +79,23 @@ Ejecutamos repetidamente
 
 Declaramos un arreglo de llamado _mensajes_, el cual contendra los mesajes que vamos a imprimir
 
-  `String mensajes[] = {`
-    `"Mensaje 1: Hola Raspberry",`
-    `"Mensaje 2: Soy ANTONIO",`
-    `"Mensaje 3: Soy Omar",`
-    `"Mensaje 4: Soy Josue",`
-    `"Mensaje 5: esto es robotsito",`
-    `"Mensaje 6: UART funcional",`
-    `"Mensaje 7: Fin de transmisión"`
-  `};`
+     String mensajes[] = {
+
+    "Mensaje 1: Hola Raspberry",
+
+    "Mensaje 2: Soy ANTONIO",
+
+    "Mensaje 3: Soy Omar",
+
+    "Mensaje 4: Soy Josue",
+
+    "Mensaje 5: esto es robotsito",
+
+    "Mensaje 6: UART funcional",
+
+    "Mensaje 7: Fin de transmisión"
+
+    };
 
 Este es un bucle _for _que se repite siete veces, en cada repetición, _i _toma un valor diferente (de 0 a 6), lo que permite acceder a cada mensaje del arreglo
 
@@ -95,11 +103,12 @@ Este es un bucle _for _que se repite siete veces, en cada repetición, _i _toma 
 
 Añadimos automáticamente un salto de línea al final de cada mensaje
 
-    `Serial.println(mensajes[i]);`
-    `delay(2000);  // Espera entre mensajes`
-  `}`
+    Serial.println(mensajes[i]);
+    delay(2000);  // Espera entre mensajes
+    }
 
 Una vez que el bucle _for _ha terminado de enviar todos los mensajes, entra en este _while(1)_ para evita que los mensajes se envíen una y otra vez
 
   `while (1); // para que no se repita`
-`}`
+
+  `}`
